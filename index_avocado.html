@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Viewer</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    #menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: #222;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    #menu button {
+      background: #444;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    #menu button:hover {
+      background: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP MENU -->
+
+
+
+<div id="menu">
+  <button id="btnGrid">Grid</button>
+  <button id="btnRotate">Rotate</button>
+  <button id="btnAvocado">Avocado</button>
+  <button id="btnBoomBox">BoomBox</button>
+  <button id="btnHelmet">Helmet</button>
+  <button id="btnTrolley">Trolley</button>
+
+  <label style="color:white; font-size:12px;">
+    Metal
+    <input id="metalSlider" type="range" min="0" max="1" step="0.01" value="0.5">
+  </label>
+
+  <label style="color:white; font-size:12px;">
+    Rough
+    <input id="roughSlider" type="range" min="0" max="1" step="0.01" value="0.5">
+  </label>
+</div>
+
+
+<div id="infoBox"
+     style="
+       position: fixed;
+       right: 10px;
+       top: 60px;
+       width: 260px;
+       padding: 10px;
+       background: rgba(0,0,0,0.8);
+       color: white;
+       font-size: 13px;
+       display: none;
+       z-index: 20;
+     ">
+  <b id="infoTitle"></b>
+  <p id="infoText"></p>
+</div>
+
+
+
+
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.110.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.110.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <!-- Your single JS -->
+  <script src="./avocado.js"></script>
+
+</body>
+</html>
